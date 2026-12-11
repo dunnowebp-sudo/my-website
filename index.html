@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым 2027 Годом!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top, #1b2a4a 0%, #090d16 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            overflow: hidden;
+            position: relative;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 24px;
+            padding: 45px 35px;
+            text-align: center;
+            max-width: 520px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.15);
+            z-index: 10;
+        }
+        .emoji {
+            font-size: 64px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: bounce 2.5s infinite ease-in-out;
+        }
+        h1 {
+            font-size: 2.3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #ffd700, #fff3b0, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #d6e4f0;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #1b2a4a;
+            background: linear-gradient(45deg, #ffd700, #ffb700);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+        }
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #ffffff;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="emoji">🎄✨</div>
+        <h1>С Новым Годом!</h1>
+        <p id="wish">Пусть наступающий год принесёт яркие идеи, удачу во всех начинаниях, тепло и исполнение самых заветных желаний!</p>
+        <button class="btn" onclick="newWish()">Получить пожелание 🎁</button>
+    </div>
+
+    <script>
+        const wishes = [
+            "Пусть каждый день нового года будет наполнен радостью, вдохновением и приятными сюрпризами!",
+            "Желаю крепкого здоровья, неиссякаемой энергии и успешного запуска всех новых проектов!",
+            "Пусть рядом всегда будут надёжные друзья и близкие люди, а в доме царят уют и гармония!",
+            "Пусть удача сопровождает на каждом шагу, а мечты легко превращаются в реальность!"
+        ];
+
+        function newWish() {
+            const wishEl = document.getElementById('wish');
+            const random = wishes[Math.floor(Math.random() * wishes.length)];
+            wishEl.textContent = random;
+        }
+
+        function createSnowflake() {
+            const snow = document.createElement('div');
+            snow.classList.add('snowflake');
+            snow.textContent = '❄';
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.fontSize = Math.random() * 14 + 10 + 'px';
+            snow.style.opacity = Math.random() * 0.7 + 0.3;
+            snow.style.animationDuration = Math.random() * 4 + 4 + 's';
+            document.body.appendChild(snow);
+
+            setTimeout(() => {
+                snow.remove();
+            }, 8000);
+        }
+
+        setInterval(createSnowflake, 200);
+    </script>
+
+</body>
+</html>
